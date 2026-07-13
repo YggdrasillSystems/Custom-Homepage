@@ -1,0 +1,727 @@
+/* ================================================================
+   styles.css — Estilos para la homepage Yggdrasill Systems
+   Temática: deep blue + tiburones
+   Paleta: azules profundos (#0a0e27, #0d1b2a), negro (#02040c),
+           cian neón (#00d4ff), blanco azulado (#e0e0ff)
+   ================================================================ */
+
+/* ================================================================
+   VARIABLES GLOBALES (CSS Custom Properties)
+   Centralizan la paleta de colores, sombras y fuentes para
+   mantener consistencia y facilitar cambios futuros.
+   ================================================================ */
+:root {
+  --bg-primary: #02040c;        /* Fondo principal (negro azulado) */
+  --bg-secondary: #0a0e27;      /* Fondo de las tarjetas */
+  --bg-card: rgba(10, 14, 39, 0.85); /* Tarjetas con transparencia */
+  --accent-cyan: #00d4ff;       /* Color de acento principal (cibernético) */
+  --accent-blue: #0099ff;       /* Azul más profundo para hover */
+  --accent-glow: rgba(0, 212, 255, 0.3); /* Brillo de los bordes */
+  --text-primary: #e0e0ff;      /* Texto principal (blanco azulado) */
+  --text-secondary: #8a9bb5;    /* Texto secundario (gris azulado) */
+  --text-muted: #5a6a8a;        /* Texto tenue */
+  --border-color: rgba(0, 212, 255, 0.15); /* Bordes traslúcidos */
+  --priority-alta: #ff4757;     /* Rojo: prioridad alta */
+  --priority-media: #ffa502;    /* Naranja: prioridad media */
+  --priority-baja: #2ed573;     /* Verde: prioridad baja */
+  --font-brand: 'Cinzel', serif;         /* Fuente elegante para la marca */
+  --font-body: 'Inter', -apple-system, sans-serif; /* Fuente para contenido */
+  --radius: 16px;               /* Radio de borde general */
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.6); /* Sombra de tarjetas */
+  --transition: 0.3s ease;      /* Transición estándar */
+}
+
+/* ================================================================
+   RESET BÁSICO
+   Elimina márgenes/paddings por defecto y define box-sizing
+   universal para facilitar el maquetado.
+   ================================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================================================================
+   ESTILOS DEL BODY
+   Fondo degradado animado, tipografía global y desactivación de
+   scroll horizontal para evitar desbordes.
+   ================================================================ */
+body {
+  min-height: 100vh;                     /* Ocupa toda la ventana */
+  background: var(--bg-primary);         /* Color base */
+  background-image: radial-gradient(ellipse at 20% 50%, #0a1a3a 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 20%, #0d1b2a 0%, transparent 50%),
+                    radial-gradient(ellipse at 50% 80%, #040a1a 0%, transparent 50%);
+  font-family: var(--font-body);         /* Fuente principal */
+  color: var(--text-primary);            /* Color de texto */
+  overflow-x: hidden;                    /* Sin scroll horizontal */
+  display: flex;                         /* Flexbox para centrar */
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ================================================================
+   ANIMACIÓN DE BURBUJAS SUBMARINAS
+   Cada burbuja flota hacia arriba con escalado y opacidad
+   variables, simulando el movimiento orgánico bajo el agua.
+   ================================================================ */
+.bubble {
+  position: fixed;                       /* Fijas al viewport */
+  bottom: -100px;                        /* Empiezan fuera de la pantalla (abajo) */
+  left: var(--left);                     /* Posición horizontal (definida en HTML) */
+  width: var(--size);                    /* Tamaño (definido en HTML) */
+  height: var(--size);
+  background: radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.08), transparent 70%);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: 50%;                    /* Forma circular */
+  animation: float var(--duration) var(--delay) infinite ease-in-out;
+  pointer-events: none;                  /* No interfieren con clics */
+  z-index: 0;                            /* Detrás de todo */
+}
+
+/* Keyframes: trayectoria de flotación */
+@keyframes float {
+  0%   { transform: translateY(0) scale(1);   opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-105vh) scale(0.6); opacity: 0; }
+}
+
+/* ================================================================
+   CONTENEDOR PRINCIPAL
+   Limita el ancho máximo, centra el contenido y apila los
+   elementos en columna con separación uniforme.
+   ================================================================ */
+.container {
+  position: relative;                     /* Contexto de apilamiento */
+  z-index: 1;                            /* Sobre las burbujas */
+  width: 100%;
+  max-width: 680px;                       /* Ancho máximo tipo dashboard */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;                              /* Espaciado entre secciones */
+}
+
+/* ================================================================
+   HEADER: FECHA / HORA / CLIMA
+   Diseño en dos columnas: izquierda (hora/fecha) y derecha (clima).
+   ================================================================ */
+.header {
+  display: flex;
+  justify-content: space-between;        /* Separa fecha y clima */
+  align-items: flex-start;               /* Alineación superior */
+  background: var(--bg-card);            /* Fondo semitransparente */
+  backdrop-filter: blur(12px);          /* Efecto cristal (glassmorphism) */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  box-shadow: var(--shadow);
+}
+
+/* Bloque de fecha y hora */
+.date-time {
+  display: flex;
+  flex-direction: column;                /* Hora arriba, fecha abajo */
+  gap: 4px;
+}
+
+.time {
+  font-size: 2.6rem;                     /* Hora grande y visible */
+  font-weight: 700;
+  color: var(--accent-cyan);             /* Destacada en cian */
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.date {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Bloque del clima */
+.weather {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.weather-icon {
+  font-size: 2.2rem;                     /* Icono grande del clima */
+  line-height: 1;
+}
+
+.weather-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;                 /* Texto alineado a la derecha */
+  gap: 2px;
+}
+
+.weather-temp {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.weather-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ================================================================
+   SECCIÓN: PROVERBIO JAPONÉS
+   Texto centrado con el proverbio original y su traducción.
+   ================================================================ */
+.proverb-section {
+  text-align: center;                    /* Centrado */
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+}
+
+/* Texto en japonés (original) */
+.proverb-jp {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--accent-cyan);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* Traducción o enseñanza */
+.proverb-en {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ================================================================
+   SECCIÓN: CHECKLIST / TO-DO LIST
+   Incluye título, input, selector de prioridad, filtros y lista.
+   ================================================================ */
+.todo-section {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+/* Título de la sección */
+.todo-title {
+  font-family: var(--font-brand);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+/* Grupo de entrada: input + select + botón en fila */
+.todo-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Campo de texto para la tarea */
+#todo-input {
+  flex: 1;                               /* Ocupa el espacio disponible */
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;                         /* Quita el borde por defecto */
+  transition: border-color var(--transition);
+}
+
+/* Efecto al enfocar el input */
+#todo-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* Placeholder con color más tenue */
+#todo-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Selector de prioridad */
+#todo-priority {
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+#todo-priority:focus {
+  border-color: var(--accent-cyan);
+}
+
+/* Opciones dentro del select */
+#todo-priority option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Botón de agregar tarea */
+#todo-add {
+  padding: 10px 18px;
+  background: var(--accent-cyan);
+  border: none;
+  border-radius: 10px;
+  color: var(--bg-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+#todo-add:hover {
+  background: var(--accent-blue);
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: scale(1.05);
+}
+
+/* ================================================================
+   FILTROS DE PRIORIDAD
+   Botones en fila para filtrar tareas por prioridad.
+   ================================================================ */
+.todo-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;                       /* Se envuelven si falta espacio */
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;                   /* Forma de píldora */
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+}
+
+/* Botón de filtro activo (resaltado) */
+.filter-btn.active {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+/* ================================================================
+   LISTA DE TAREAS
+   Estilizado de cada ítem de la to-do list.
+   ================================================================ */
+.todo-list {
+  list-style: none;                      /* Sin viñetas */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;                     /* Altura máxima con scroll */
+  overflow-y: auto;                      /* Scroll vertical interno */
+  padding-right: 4px;
+}
+
+/* Cada tarea individual */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: all var(--transition);
+}
+
+/* Efecto hover en cada tarea */
+.todo-item:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.05);
+}
+
+/* Checkbox de la tarea (completada/no completada) */
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-cyan);      /* Color del check nativo */
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Texto de la tarea */
+.todo-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  word-break: break-word;                /* Corta palabras largas */
+}
+
+/* Tarea completada: tachada y más tenue */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Indicador de prioridad (barrita lateral) */
+.todo-priority-badge {
+  width: 4px;
+  height: 100%;
+  min-height: 24px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Colores según la prioridad */
+.todo-priority-badge.alta   { background: var(--priority-alta); }
+.todo-priority-badge.media  { background: var(--priority-media); }
+.todo-priority-badge.baja   { background: var(--priority-baja); }
+
+/* Botón para eliminar la tarea */
+.todo-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.todo-delete:hover {
+  color: var(--priority-alta);
+  background: rgba(255, 71, 87, 0.15);
+}
+
+/* Mensaje cuando no hay tareas */
+.todo-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+/* ================================================================
+   SCROLL PERSONALIZADO
+   Estilo coherente con la temática para las barras de scroll.
+   ================================================================ */
+.todo-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todo-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: var(--accent-cyan);
+  border-radius: 3px;
+}
+
+.todo-list::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+
+/* ================================================================
+   SECCIÓN: BOTONES DE ACCIÓN
+   Botones grandes para YouTube y GitHub con efecto glow.
+   ================================================================ */
+.buttons-section {
+  display: flex;
+  gap: 16px;
+}
+
+/* Botón de acción genérico */
+.action-btn {
+  flex: 1;                               /* Ambos botones del mismo ancho */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 24px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow);
+}
+
+/* Efecto hover: glow cian y elevación */
+.action-btn:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 24px var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Efecto al presionar */
+.action-btn:active {
+  transform: translateY(0);
+}
+
+/* Icono dentro del botón */
+.action-btn .btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+/* Triángulo de reproducción más grande y con glow */
+.play-triangle {
+  font-size: 2rem;
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+  line-height: 1;
+  transition: transform var(--transition);
+}
+
+.action-btn:hover .play-triangle {
+  transform: scale(1.15);
+}
+
+/* ================================================================
+   FOOTER: MARCA PERSONAL
+   "Yggdrasill Systems" centrado con fuente elegante.
+   ================================================================ */
+.footer {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+/* Nombre de la marca con tipografía ornamentada */
+.brand {
+  font-family: var(--font-brand);        /* Cinzel: elegante y seria */
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;                     /* Sombra no compatible con gradient */
+  margin-bottom: 6px;
+}
+
+/* Subtítulo debajo de la marca */
+.sub-brand {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ================================================================
+   RESPONSIVE: ADAPTACIÓN POR TAMAÑO DE PANTALLA
+   Tres puntos de quiebre:
+     - Laptops / tablets grandes  (≤ 1100px)
+     - Tablets                     (≤ 768px)
+     - Móviles                     (≤ 480px)
+   ================================================================ */
+
+/* ---- LAPTOPS PEQUEÑAS / TABLETS GRANDES (≤ 1100px) ---- */
+@media (max-width: 1100px) {
+  .container {
+    max-width: 580px;                   /* Contenedor más angosto */
+  }
+
+  .time {
+    font-size: 2.2rem;                  /* Hora ligeramente más pequeña */
+  }
+
+  .weather-temp {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---- TABLETS (≤ 768px) ---- */
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 520px;
+    gap: 20px;
+  }
+
+  .header {
+    flex-direction: column;              /* Fecha arriba, clima abajo */
+    gap: 10px;
+    padding: 20px 22px;
+  }
+
+  .weather {
+    align-self: flex-end;                /* Clima a la derecha */
+  }
+
+  .time {
+    font-size: 2rem;
+  }
+
+  .date {
+    font-size: 0.85rem;
+  }
+
+  .weather-temp {
+    font-size: 1.4rem;
+  }
+
+  .weather-icon {
+    font-size: 1.8rem;
+  }
+
+  .proverb-section {
+    padding: 26px 20px;
+  }
+
+  .proverb-jp {
+    font-size: 1.35rem;
+  }
+
+  .proverb-en {
+    font-size: 0.9rem;
+  }
+
+  .todo-section {
+    padding: 22px;
+  }
+
+  .brand {
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+  }
+}
+
+/* ---- MÓVILES (≤ 480px) ---- */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    max-width: 100%;
+    gap: 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+  }
+
+  .time {
+    font-size: 1.6rem;                   /* Hora más pequeña en móvil */
+  }
+
+  .date {
+    font-size: 0.75rem;
+  }
+
+  .weather-temp {
+    font-size: 1.2rem;
+  }
+
+  .weather-icon {
+    font-size: 1.5rem;
+  }
+
+  .weather-desc {
+    font-size: 0.7rem;
+  }
+
+  .proverb-section {
+    padding: 20px 16px;
+  }
+
+  .proverb-jp {
+    font-size: 1.1rem;
+  }
+
+  .proverb-en {
+    font-size: 0.85rem;
+  }
+
+  .todo-section {
+    padding: 18px;
+  }
+
+  .todo-title {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+
+  .todo-input-group {
+    flex-direction: column;              /* Input, select y botón apilados */
+  }
+
+  .buttons-section {
+    flex-direction: column;              /* Botones uno debajo del otro */
+    gap: 12px;
+  }
+
+  .action-btn {
+    padding: 16px 20px;
+  }
+
+  .play-triangle {
+    font-size: 1.6rem;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+  }
+
+  .sub-brand {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+}

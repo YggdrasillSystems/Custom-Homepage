@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  index.html — Homepage personal Yggdrasill Systems
+  Dashboard con clima, hora, proverbios japoneses, to-do list,
+  reproductor de YouTube y acceso a GitHub.
+  Temática: deep blue + tiburones.
+  ============================================================ -->
+<html lang="es">
+<head>
+
+  <!-- Codificación de caracteres UTF-8 -->
+  <meta charset="UTF-8">
+
+  <!-- Escalado responsive para dispositivos móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título de la página que aparece en la pestaña del navegador -->
+  <title>Yggdrasill Systems</title>
+
+  <!-- Favicon: emoji de tiburón en formato SVG inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦈</text></svg>">
+
+  <!-- ==========================================================
+    FUENTES: Google Fonts
+    - Cinzel → tipografía elegante para la marca "Yggdrasill Systems"
+    - Inter  → tipografía moderna y legible para el resto del contenido
+    ========================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+  <!-- ==========================================================
+    BURBUJAS DE FONDO
+    Efecto submarino que refuerza la temática deep blue / tiburones.
+    Cada burbuja se personaliza con propiedades CSS personalizadas
+    (--size, --left, --delay, --duration) para crear un
+    movimiento orgánico y asíncrono.
+    ========================================================== -->
+  <div class="bubble" style="--size:60px;  --left:5%;  --delay:0s;   --duration:14s;"></div>
+  <div class="bubble" style="--size:35px;  --left:15%; --delay:2s;   --duration:10s;"></div>
+  <div class="bubble" style="--size:70px;  --left:30%; --delay:4s;   --duration:16s;"></div>
+  <div class="bubble" style="--size:25px;  --left:45%; --delay:1s;   --duration:8s;"></div>
+  <div class="bubble" style="--size:50px;  --left:55%; --delay:3.5s; --duration:12s;"></div>
+  <div class="bubble" style="--size:80px;  --left:70%; --delay:5s;   --duration:18s;"></div>
+  <div class="bubble" style="--size:30px;  --left:82%; --delay:1.5s; --duration:9s;"></div>
+  <div class="bubble" style="--size:45px;  --left:92%; --delay:6s;   --duration:11s;"></div>
+
+  <!-- ==========================================================
+    CONTENEDOR PRINCIPAL
+    Centra y limita el ancho de todo el contenido de la página.
+    ========================================================== -->
+  <div class="container">
+
+    <!-- ==========================================================
+      HEADER: FECHA, HORA Y CLIMA
+      Muestra la hora actual (actualizada cada segundo), la fecha
+      del día y el clima de Montevideo obtenido de Open-Meteo.
+      ========================================================== -->
+    <header class="header">
+      <div class="date-time" id="date-time">
+        <!-- Hora (HH:MM:SS) -->
+        <div class="time" id="time">--:--:--</div>
+        <!-- Fecha (formato completo en español) -->
+        <div class="date" id="date">--</div>
+      </div>
+      <div class="weather" id="weather">
+        <!-- Icono del clima actual (ej. ☀️ 🌧️ ⛅) -->
+        <div class="weather-icon" id="weather-icon">🦈</div>
+        <div class="weather-info">
+          <!-- Temperatura en grados Celsius -->
+          <div class="weather-temp" id="weather-temp">--°C</div>
+          <!-- Descripción textual del clima -->
+          <div class="weather-desc" id="weather-desc">Cargando...</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==========================================================
+      MAIN: CONTENIDO PRINCIPAL
+      Agrupa el proverbio, la to-do list y los botones de acción.
+      ========================================================== -->
+    <main>
+
+      <!-- ========================================================
+        SECCIÓN: PROVERBIO JAPONÉS
+        Muestra un proverbio japonés al azar con su traducción.
+        Cambia cada vez que se recarga la página.
+        ======================================================== -->
+      <section class="proverb-section">
+        <!-- Proverbio en japonés (original) -->
+        <div class="proverb-jp" id="proverb-jp">—</div>
+        <!-- Traducción / enseñanza del proverbio -->
+        <div class="proverb-en" id="proverb-en">—</div>
+      </section>
+
+      <!-- ========================================================
+        SECCIÓN: CHECKLIST / TO-DO LIST
+        Lista de tareas con prioridad (alta, media, baja) y filtros.
+        Los datos persisten en localStorage al recargar la página.
+        ======================================================== -->
+      <section class="todo-section">
+        <!-- Título de la sección -->
+        <h2 class="todo-title">⚡ CHECKLIST</h2>
+
+        <!-- Grupo de entrada: input + selector de prioridad + botón -->
+        <div class="todo-input-group">
+          <!-- Campo de texto para escribir la tarea -->
+          <input type="text" id="todo-input" placeholder="Nueva tarea..." autocomplete="off">
+          <!-- Selector de prioridad (alta/media/baja) -->
+          <select id="todo-priority">
+            <option value="baja">🟢 Baja</option>
+            <option value="media" selected>🟡 Media</option>
+            <option value="alta">🔴 Alta</option>
+          </select>
+          <!-- Botón para agregar la tarea a la lista -->
+          <button id="todo-add" title="Agregar tarea">＋</button>
+        </div>
+
+        <!-- Filtros de prioridad -->
+        <div class="todo-filters">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="alta">🔴 Alta</button>
+          <button class="filter-btn" data-filter="media">🟡 Media</button>
+          <button class="filter-btn" data-filter="baja">🟢 Baja</button>
+        </div>
+
+        <!-- Lista de tareas (se renderiza dinámicamente con JS) -->
+        <ul class="todo-list" id="todo-list"></ul>
+      </section>
+
+      <!-- ========================================================
+        SECCIÓN: BOTONES DE ACCIÓN
+        Botón para reproducir la playlist de YouTube en orden
+        aleatorio y botón para ir al perfil de GitHub.
+        ======================================================== -->
+      <section class="buttons-section">
+        <!-- Botón de YouTube: abre "Robot Voices" en YouTube -->
+        <button id="btn-youtube" class="action-btn" title="Abrir Robot Voices">
+          <!-- Icono de play -->
+          <span class="btn-icon play-triangle">▶</span>
+        </button>
+        <!-- Botón de GitHub: abre el perfil del usuario -->
+        <button id="btn-github" class="action-btn">
+          <!-- Icono de GitHub (SVG inline para no depender de fuentes) -->
+          <span class="btn-icon">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+          </span>
+          <span class="btn-label">GitHub</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- ==========================================================
+      FOOTER: MARCA PERSONAL
+      Nombre del estudio personal con tipografía elegante (Cinzel).
+      Incluye un emoji de tiburón para reforzar la temática.
+      ========================================================== -->
+    <footer class="footer">
+      <div class="brand">Yggdrasill Systems</div>
+      <div class="sub-brand">🦈 Deep Blue · Dev Dashboard</div>
+    </footer>
+
+  </div>
+
+  <!-- Script principal de la aplicación -->
+  <script src="app.js"></script>
+
+</body>
+</html>
